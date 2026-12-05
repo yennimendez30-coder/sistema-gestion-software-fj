@@ -1,5 +1,6 @@
 
 from modelos.entidad import Entidad
+from excepciones import ClienteNoValidoError
 
 
 class Cliente(Entidad):
@@ -24,14 +25,14 @@ class Cliente(Entidad):
         return self.__telefono
 
     def validar_datos(self):
-        if not self.__nombre.strip():
-            raise ValueError("El nombre es obligatorio.")
+        if not isinstance(self.__nombre, str) or not self.__nombre.strip():
+            raise ClienteNoValidoError("El nombre es obligatorio.")
 
-        if "@" not in self.__correo:
-            raise ValueError("El correo electrónico no es válido.")
+        if not isinstance(self.__correo, str) or "@" not in self.__correo or "." not in self.__correo.split("@")[-1]:
+            raise ClienteNoValidoError("El correo electrónico no es válido.")
 
-        if not self.__telefono.isdigit():
-            raise ValueError("El teléfono debe contener solo números.")
+        if not isinstance(self.__telefono, str) or not self.__telefono.isdigit() or len(self.__telefono) < 7:
+            raise ClienteNoValidoError("El teléfono debe contener al menos 7 números.")
 
         return True
 
