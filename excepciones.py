@@ -1,20 +1,15 @@
 
 class ErrorSistema(Exception):
-    """Excepción general del sistema Software FJ."""
-    pass
+    """Excepción base del sistema Software FJ."""
 
 
 class ClienteNoValidoError(ErrorSistema):
-    """Se genera cuando los datos del cliente no son válidos."""
-    pass
+    """Error cuando los datos de un cliente no son válidos."""
 
 
 class ServicioNoDisponibleError(ErrorSistema):
-    """Se genera cuando un servicio no está disponible."""
-    pass
+    """Error cuando un servicio no está disponible."""
 
 
 class ReservaNoValidaError(ErrorSistema):
-    """Se genera cuando una reserva presenta errores."""
-    pass
-
+    """Error cuando una reserva presenta errores."""
