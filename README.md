@@ -19,6 +19,4 @@ Aplicación desarrollada en Python para gestionar clientes, servicios y reservas
 - Manejo de excepciones.
 - Registro de errores y eventos.
 
-## Lenguaje utilizado
 
-Python.
